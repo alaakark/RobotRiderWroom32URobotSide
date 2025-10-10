@@ -6,7 +6,7 @@
 // HW:
 //   LoRa (SX1278): MISO=19, MOSI=23, SCK=18, NSS=4, RESET=14, DIO0=34
 //   ADS1115 (I2C): SDA=21, SCL=22, ADDR -> VCC (0x49)
-//   GPS (TinyGPSPlus): Serial2, RX=16 (from GPS TX), TX=17 (to GPS RX), 9600 baud
+//   GPS (TinyGPSPlus): Serial2, RX=16 (from GPS TX), TX=17 (to GPS RX), 38400 baud
 //   PCM5102 (I2S DAC): DIN=GPIO27, BCK=GPIO26, LCK=GPIO33
 //   OLED (SSD1306 128x64 I2C @0x3C): SDA=21, SCL=22
 //   Buzzer: GPIO15 (active-LOW)
