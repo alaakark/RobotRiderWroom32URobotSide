@@ -149,7 +149,7 @@ static constexpr uint8_t ADS_ADDR=0x49; // ADDR -> VCC
 
 static constexpr int GPS_RX=16; // ESP32 RX2 (connect to GPS TX)
 static constexpr int GPS_TX=17; // ESP32 TX2 (connect to GPS RX)
-static constexpr uint32_t GPS_BAUD=9600;
+static constexpr uint32_t GPS_BAUD=38400;
 
 /* ========================= Motor driver (BTS7960) ========================= */
 static constexpr int RPWM_PIN = 25;
@@ -536,7 +536,7 @@ static void send_robot_data_full(){
   gps_feed();
   uint8_t sat = gps.satellites.isValid() ? (uint8_t)gps.satellites.value() : 0;
   uint8_t fix = (gps.location.isValid() ? 1 : 0);
-  float spd  = gps.speed.isValid()     ? (float)gps.speed.mps()     : 0.0f;
+  float spd  = gps.speed.isValid()     ? (float)gps.speed.kmph()     : 0.0f;
   float lat  = gps.location.isValid()  ? (float)gps.location.lat()  : 0.0f;
   float lon  = gps.location.isValid()  ? (float)gps.location.lng()  : 0.0f;
   float alt  = gps.altitude.isValid()  ? (float)gps.altitude.meters(): 0.0f;
@@ -578,7 +578,7 @@ static void motor_hw_init(){
 static void motor_start(uint16_t hpm){
   uint32_t duty = map_hpm_to_duty(hpm);
   digitalWrite(R_EN_PIN, HIGH); digitalWrite(L_EN_PIN, HIGH);
-  ledcWrite(CH_LPWM, 0); ledcWrite(CH_RPWM, duty);
+  ledcWrite(CH_LPWM, duty); ledcWrite(CH_RPWM, 0);
 }
 static void motor_stop(){
   ledcWrite(CH_RPWM, 0); ledcWrite(CH_LPWM, 0);
